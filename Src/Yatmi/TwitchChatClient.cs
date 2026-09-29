@@ -248,6 +248,11 @@ public sealed partial class TwitchChatClient : IAsyncDisposable
     public event EventHandler<GiftSubBonusMatchSummaryEventArgs> OnGiftSubBonusMatchSummary;
 
     /// <summary>
+    /// Fired when a gifted drops summary is sent
+    /// </summary>
+    public event EventHandler<GiftedDropsSummaryEventArgs> OnGiftedDropsSummary;
+
+    /// <summary>
     /// Fired when someone is raiding the channel
     /// </summary>
     public event EventHandler<RaidEventArgs> OnRaided;
@@ -1660,6 +1665,18 @@ public sealed partial class TwitchChatClient : IAsyncDisposable
                 ircEntity.Tags.GetStringValue(KnownTags.MSG_PARAM_ADVERTISER_NAME),
                 ircEntity.Tags.GetIntValue(KnownTags.MSG_PARAM_GIFT_SUB_MATCH_QUANTITY),
                 ircEntity.Tags.GetStringValue(KnownTags.MSG_PARAM_SUB_PLAN)
+            ));
+        }
+        else if (msgId == KnownMessageIds.GIFTED_DROPS_SUMMARY)
+        {
+            OnGiftedDropsSummary?.Invoke(this, new GiftedDropsSummaryEventArgs(
+                IncludeParsedIrcMessagesInEvents ? ircEntity : null,
+                ircEntity.Timestamp,
+                ircEntity.Channel,
+                ircEntity.Tags.GetStringValue(KnownTags.LOGIN),
+                ircEntity.Tags.GetStringValue(KnownTags.USER_ID),
+                ircEntity.Tags.GetStringValue(KnownTags.SYSTEM_MSG),
+                ircEntity.Tags.GetIntValue(KnownTags.MSG_PARAM_RECIPIENT_COUNT)
             ));
         }
         else

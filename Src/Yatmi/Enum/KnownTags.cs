@@ -58,6 +58,11 @@ namespace Yatmi.Enum
 
 
 
+
+        public const string MSG_PARAM_RECIPIENT_COUNT = "msg-param-recipient-count";
+
+
+
         public const string MSG_PARAM_ADVERTISER_NAME = "msg-param-advertiser-name";
         public const string MSG_PARAM_GIFT_SUB_MATCH_QUANTITY = "msg-param-gift-sub-match-quantity";
 

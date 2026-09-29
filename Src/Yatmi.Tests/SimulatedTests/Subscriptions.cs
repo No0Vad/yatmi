@@ -688,4 +688,34 @@ public class Subscriptions : TestBase
 
         Assert.That(flag.Wait(), Is.True, "Event was not raised!");
     }
+
+
+    [Test]
+    public async Task OnGiftedDropsSummary()
+    {
+        var flag = new Flag();
+
+        _client.OnGiftedDropsSummary += (s, e) =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(e.Channel, Is.EqualTo(DUMMY_CHANNEL), "Channel");
+                Assert.That(e.Username, Is.EqualTo(DUMMY_USERNAME), "Username");
+                Assert.That(e.UserID, Is.EqualTo(DUMMY_USER_ID), "UserID");
+                Assert.That(e.RecipientCount, Is.EqualTo(DUMMY_NUMBER), "Quantity");
+                Assert.That(e.SystemMessage, Is.EqualTo($"{DUMMY_USERNAME}'s gift gave drops progress to {DUMMY_NUMBER} users!"), "SystemMessage");
+            }
+
+            flag.Set();
+        };
+
+        await _client.SimulateMessagesAsync(
+            $"@badge-info=subscriber/11;badges=vip/1,subscriber/66,sub-gifter/200;color=;display-name={DUMMY_USERNAME};emotes=;flags=;" +
+            $"id={NewGuid};login={DUMMY_USERNAME};mod=0;msg-id=gifteddropssummary;msg-param-recipient-count={DUMMY_NUMBER};room-id=000000000;" +
+            @$"subscriber=1;system-msg={DUMMY_USERNAME}'s\sgift\sgave\sdrops\sprogress\sto\s{DUMMY_NUMBER}\susers!;tmi-sent-ts=1654696969696;user-id={DUMMY_USER_ID};" +
+            $"user-type=;vip=1 :tmi.twitch.tv {KnownCommands.USERNOTICE} #{DUMMY_CHANNEL}"
+        );
+
+        Assert.That(flag.Wait(), Is.True, "Event was not raised!");
+    }
 }

@@ -31,6 +31,7 @@ public static class KnownMessageIds
     public const string GIGANTIFIED_EMOTE_MESSAGE = "gigantified-emote-message";
     public const string ANIMATED_MESSAGE = "animated-message";
     public const string SHARED_CHAT_NOTICE = "sharedchatnotice";
+    public const string GIFTED_DROPS_SUMMARY = "gifteddropssummary";
 
     /// <summary>
     /// Elevated message, paid to be shown longer

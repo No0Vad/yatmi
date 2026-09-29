@@ -75,6 +75,7 @@ internal static class Program
         client.OnGiftSubBaseMatch += Client_OnGiftSubBaseMatch;
         client.OnGiftSubBonusMatchIndividual += Client_OnGiftSubBonusMatchIndividual;
         client.OnGiftSubBonusMatchSummary += Client_OnGiftSubBonusMatchSummary;
+        client.OnGiftedDropsSummary += Client_OnGiftedDropsSummary;
 
         if (true)
         {
@@ -427,6 +428,11 @@ internal static class Program
     private static void Client_OnGiftSubBonusMatchSummary(object sender, GiftSubBonusMatchSummaryEventArgs e)
     {
         ColorWriteLine($"[{e.Timestamp}][{e.Channel}] [GiftSubBonusMatchSummary] {e.Username} {e.SystemMessage}", ConsoleColor.Magenta);
+    }
+
+    private static void Client_OnGiftedDropsSummary(object sender, GiftedDropsSummaryEventArgs e)
+    {
+        ColorWriteLine($"[{e.Timestamp}][{e.Channel}] [GiftedDropsSummaryEventArgs] {e.Username} {e.SystemMessage} ({e.RecipientCount})", ConsoleColor.Magenta);
     }
 
     #endregion
