@@ -55,6 +55,7 @@ namespace Yatmi.Enum
         public const string MSG_PARAM_MS_REMAINING = "msg-param-ms-remaining";
         public const string MSG_PARAM_BITS_SPENT = "msg-param-bits-spent";
         public const string MSG_PARAM_USER_DISPLAY_NAME = "msg-param-user-display-name";
+        public const string MSG_PARAM_EMOTE_TOKEN = "msg-param-emote-token";
 
 
 

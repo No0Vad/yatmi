@@ -1,4 +1,6 @@
-﻿using System.Text;
+using System.Collections.Generic;
+using System.Text;
+using Yatmi.Entities;
 using Yatmi.Enum;
 
 namespace Yatmi;
@@ -33,4 +35,26 @@ internal static class Helper
     /// </summary>
     /// <param name="str">The string to convert to a bytes array</param>
     public static byte[] GetBytes(string str) => Encoding.UTF8.GetBytes(str);
+
+
+    /// <summary>
+    /// Helper for getting all the values of a ranged tag (tag-name-0, tag-name-1 etc)
+    /// </summary>
+    public static IReadOnlyList<string> GetRangedTagValues(string tagName, Tags tags)
+    {
+        var values = new List<string>();
+
+        for (int i = 0; i < 25; i++) // Upper limit
+        {
+            var value = tags.GetStringValue($"{tagName}-{i}");
+            if (string.IsNullOrEmpty(value))
+            {
+                break;
+            }
+
+            values.Add(value);
+        }
+
+        return values.AsReadOnly();
+    }
 }

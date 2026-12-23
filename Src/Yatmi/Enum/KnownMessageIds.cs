@@ -66,4 +66,8 @@ public static class KnownMessageIds
     public const string GIFTSUB_BASE_MATCH = "giftsubbasematch";
     public const string GIFTSUB_BONUS_MATCH_INDIVIDUAL = "giftsubbonusmatchindividual";
     public const string GIFTSUB_BONUS_MATCH_SUMMARY = "giftsubbonusmatchsummary";
+
+    public const string EMOTE_LEVELING_CHEST_SHARE = "emotelevelingchestshare";
+
+
 }

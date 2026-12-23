@@ -76,6 +76,7 @@ internal static class Program
         client.OnGiftSubBonusMatchIndividual += Client_OnGiftSubBonusMatchIndividual;
         client.OnGiftSubBonusMatchSummary += Client_OnGiftSubBonusMatchSummary;
         client.OnGiftedDropsSummary += Client_OnGiftedDropsSummary;
+        client.OnEmoteLevlingChestShare += Client_OnEmoteLevlingChestShare;
 
         if (true)
         {
@@ -433,6 +434,11 @@ internal static class Program
     private static void Client_OnGiftedDropsSummary(object sender, GiftedDropsSummaryEventArgs e)
     {
         ColorWriteLine($"[{e.Timestamp}][{e.Channel}] [GiftedDropsSummaryEventArgs] {e.Username} {e.SystemMessage} ({e.RecipientCount})", ConsoleColor.Magenta);
+    }
+
+    private static void Client_OnEmoteLevlingChestShare(object sender, EmoteLevelingChestShareEventArgs e)
+    {
+        ColorWriteLine($"[{e.Timestamp}][{e.Channel}] [GiftedDropsSummaryEventArgs] {e.Username} {e.SystemMessage} (Unlocked: {string.Join(", ", e.UnlockedEmotes)})", ConsoleColor.Magenta);
     }
 
     #endregion

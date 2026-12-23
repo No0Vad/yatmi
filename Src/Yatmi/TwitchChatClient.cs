@@ -253,6 +253,11 @@ public sealed partial class TwitchChatClient : IAsyncDisposable
     public event EventHandler<GiftedDropsSummaryEventArgs> OnGiftedDropsSummary;
 
     /// <summary>
+    /// Fired when a someone opens their emote chest
+    /// </summary>
+    public event EventHandler<EmoteLevelingChestShareEventArgs> OnEmoteLevlingChestShare;
+
+    /// <summary>
     /// Fired when someone is raiding the channel
     /// </summary>
     public event EventHandler<RaidEventArgs> OnRaided;
@@ -1677,6 +1682,18 @@ public sealed partial class TwitchChatClient : IAsyncDisposable
                 ircEntity.Tags.GetStringValue(KnownTags.USER_ID),
                 ircEntity.Tags.GetStringValue(KnownTags.SYSTEM_MSG),
                 ircEntity.Tags.GetIntValue(KnownTags.MSG_PARAM_RECIPIENT_COUNT)
+            ));
+        }
+        else if (msgId == KnownMessageIds.EMOTE_LEVELING_CHEST_SHARE)
+        {
+            OnEmoteLevlingChestShare?.Invoke(this, new EmoteLevelingChestShareEventArgs(
+                IncludeParsedIrcMessagesInEvents ? ircEntity : null,
+                ircEntity.Timestamp,
+                ircEntity.Channel,
+                ircEntity.Tags.GetStringValue(KnownTags.LOGIN),
+                ircEntity.Tags.GetStringValue(KnownTags.USER_ID),
+                ircEntity.Tags.GetStringValue(KnownTags.SYSTEM_MSG),
+                Helper.GetRangedTagValues(KnownTags.MSG_PARAM_EMOTE_TOKEN, ircEntity.Tags)
             ));
         }
         else
